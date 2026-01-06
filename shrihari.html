@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quiz App</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #1e1e2f;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: #2b2b3c;
+        padding: 25px;
+        width: 360px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    a {
+        color: #00e5ff;
+        font-size: 20px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    #question {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .option {
+        background: #444;
+        border: none;
+        color: white;
+        padding: 10px;
+        margin: 6px 0;
+        width: 100%;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .option:hover {
+        background: #666;
+    }
+
+    #nextBtn {
+        margin-top: 15px;
+        padding: 10px;
+        width: 100%;
+        border: none;
+        background: #00bcd4;
+        color: black;
+        cursor: pointer;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+
+    #quizBox {
+        display: none;
+    }
+
+    #score {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- START LINK -->
+    <div id="startBox">
+        <h2>Welcome to Quiz</h2>
+        <a onclick="startQuiz()">▶ Click Here to Start Quiz</a>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quizBox">
+        <h2>Quiz App</h2>
+        <div id="question"></div>
+
+        <button class="option" onclick="checkAnswer(0)"></button>
+        <button class="option" onclick="checkAnswer(1)"></button>
+        <button class="option" onclick="checkAnswer(2)"></button>
+        <button class="option" onclick="checkAnswer(3)"></button>
+
+        <button id="nextBtn" onclick="nextQuestion()">Next</button>
+        <div id="score"></div>
+    </div>
+
+</div>
+
+<script>
+    const quizData = [
+        {
+            question: "What is HTML?",
+            options: ["Programming Language", "Markup Language", "Database", "OS"],
+            answer: 1
+        },
+        {
+            question: "Which language is used for styling?",
+            options: ["HTML", "Java", "CSS", "Python"],
+            answer: 2
+        },
+        {
+            question: "Which language is used for web logic?",
+            options: ["C", "JavaScript", "SQL", "PHP"],
+            answer: 1
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const options = document.querySelectorAll(".option");
+    const scoreEl = document.getElementById("score");
+
+    function startQuiz() {
+        document.getElementById("startBox").style.display = "none";
+        document.getElementById("quizBox").style.display = "block";
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        let q = quizData[currentQuestion];
+        questionEl.textContent = q.question;
+
+        options.forEach((btn, i) => {
+            btn.textContent = q.options[i];
+            btn.disabled = false;
+            btn.style.background = "#444";
+        });
+    }
+
+    function checkAnswer(selected) {
+        let correct = quizData[currentQuestion].answer;
+
+        if (selected === correct) {
+            score++;
+            options[selected].style.background = "green";
+        } else {
+            options[selected].style.background = "red";
+            options[correct].style.background = "green";
+        }
+
+        options.forEach(btn => btn.disabled = true);
+    }
+
+    function nextQuestion() {
+        currentQuestion++;
+
+        if (currentQuestion < quizData.length) {
+            loadQuestion();
+        } else {
+            questionEl.textContent = "Quiz Finished!";
+            document.getElementById("nextBtn").style.display = "none";
+            options.forEach(btn => btn.style.display = "none");
+            scoreEl.textContent = "Score: " + score + " / " + quizData.length;
+        }
+    }
+</script>
+
+</body>
+</html>
